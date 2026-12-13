@@ -4,7 +4,8 @@ Plugins for [nib](https://github.com/getnib/nib). nib itself ships only primitiv
 
 | Plugin | What it does |
 | --- | --- |
-| [`bug-bounty`](bug-bounty/README.md) | Scope, hunt, refute, prove with a runnable PoC, and write the disclosure report |
+| [`bug-bounty`](bug-bounty/README.md) | Core security validation, history-check, caller-tracing, gating, and output-proof skills |
+| [`forecasting`](forecasting/README.md) | Probabilistic forecasting distribution tools, failure lessons, and calibrated veto recipes |
 
 ## Install
 
@@ -12,5 +13,5 @@ Plugins for [nib](https://github.com/getnib/nib). nib itself ships only primitiv
 git clone https://github.com/getnib/plugins.git
 ./plugins/bug-bounty/install.sh            # into ~/.config/nib/skills/
 ./plugins/bug-bounty/install.sh --project . # or into ./.nib/skills/
-nib skills                                  # check discovery
+ls -1 ~/.config/nib/skills                  # verify installed skills
 ```

@@ -80,6 +80,6 @@ for skill_dir in "$SRC_DIR"/*/; do
 done
 
 echo "done: $installed installed, $skipped kept in $DEST"
-if command -v nib >/dev/null 2>&1; then
-  nib skills || true
+if [ -d "$DEST" ]; then
+  ls -1 "$DEST"
 fi
