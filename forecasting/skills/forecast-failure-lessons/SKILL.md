@@ -1,28 +1,24 @@
 ---
 name: forecast-failure-lessons
-description: Generalized 8-class prediction-market failure taxonomy and deterministic guard rules compiled from empirical out-of-sample postmortems.
+description: Eight prediction-market failure modes and deterministic TRAP_VETO guard rules for blind forecasting.
 ---
+# Forecast Failure Lessons
 
-# Forecast Failure Lessons (Generalized Taxonomy)
+Apply these guards in Stage 1 (`P_BLIND`) and Stage 2 (`TRAP_VETO: yes|no`):
 
-Apply these eight guard rules whenever evaluating blind forecasts or screening for market traps in Stage 2 (`TRAP_VETO`).
-
-## 1. Failure Taxonomy & Guard Rules
-
-| Failure Code | Typical Pattern | Guard Rule |
+| Code | Trap | Guard |
 |---|---|---|
-| `overconfident_move` | Large probability divergence (>10c from market) backed only by qualitative narrative or secondary articles. | Require verified settlement-source arithmetic and strict agreement across independent models before diverging strongly from liquid market odds. |
-| `weather_tail` | Fading smooth weather temperature/precipitation strike ladders using single point MOS/NWS forecasts or mid-day METAR prints. | Hold at market whenever official post-midnight Daily Climate Report (`CLI`) final prints are absent or hours remain before rollover. |
-| `stale_anchor` | Anchoring on prior-day, weekend, or static baseline averages against shifting live multi-strike API ladders. | Verify whether intraday/latest official series prints confirm a genuine shift vs delayed reporting; treat "market is slow" narratives as suspicious unless proven by timestamped data. |
-| `proxy_spike` | Extrapolating a historically steady spread between a daily proxy (index, wholesale price, regional gauge) and a slower weekly settlement survey during volatility spikes. | Discount constant-spread assumptions whenever recent moves exceed normal daily sigma; shrink toward market unless the exact settlement print itself has updated. |
-| `unverified_count` | Estimating cumulative event counts, social posts, transit transits, or token totals by memory or a different dashboard chart than contract rules specify. | Check that the source URL, metric definition, timezone cutoff, and aggregation window in evidence match the contract resolution rule verbatim; veto otherwise. |
-| `threshold_revision` | Treating initial macro/statistical releases (CPI, payrolls, claims, benchmark shares) sitting within +/-0.1 units of strike as locked without revision/rounding risk. | Model reporting revisions, rounding rules, and methodological restatements explicitly before taking extreme positions near a knife-edge threshold. |
-| `fee_drag` | Chasing 0.80 to 0.97 favorites or small +/-1c opinions against wide spreads where exchange taker or maker fees exceed expected value. | Require expected edge strictly greater than exact fee + half-spread; prefer holding when `|p_model - p_market|` does not clear hurdle costs. |
-| `single_actor_timing` | Overweighting early quiet intervals before a deadline on discretionary single-person or committee decisions (posts, announcements, vetoes, releases). | Treat absence of action early in the horizon as weak evidence unless a pre-announced external schedule or hard lock exists. |
+| `overconfident_move` | >10c divergence from liquid market on narrative/secondary articles alone. | Require verified settlement-source math and independent model agreement. |
+| `weather_tail` | Fading weather strike ladders with point MOS/NWS forecasts or mid-day METAR. | Hold at market unless final post-midnight Daily Climate Report (`CLI`) is published. |
+| `stale_anchor` | Anchoring on prior-day/weekend/static baselines vs moving multi-strike ladders. | Trust live ladders unless timestamped official prints prove delayed reporting. |
+| `proxy_spike` | Assuming constant spread between daily proxy and slower weekly settlement during volatility. | Shrink to market when daily move exceeds normal sigma unless the settlement series moved. |
+| `unverified_count` | Estimating cumulative counts/posts/transits from memory or a non-settlement dashboard. | Match source URL, metric definition, timezone cutoff, and window verbatim; veto otherwise. |
+| `threshold_revision` | Treating initial macro prints (CPI, payrolls, claims, shares) within ±0.1 of strike as final. | Model revisions and rounding before extreme bets near a knife-edge strike. |
+| `fee_drag` | Taking 0.80–0.97 favorites or ±1c edges against wide spreads. | Require expected edge > exact fee + half-spread; otherwise hold. |
+| `single_actor_timing` | Overweighting early silence before discretionary deadlines (posts, vetoes, announcements). | Treat early silence as weak evidence without a hard schedule or lock. |
 
-## 2. Core Calibration Principles
-
-1. **Quant structure precedes opinion:** Never shift away from a liquid market midpoint on qualitative reasoning alone. Stage 0 requires either a verified `full` / `CLI_LOCKED` settlement print or an active quantitative series delta / barrier distribution.
-2. **Respect what the market already prices:** If a Stage 1 rationale explicitly speculates that "traders may have live tracker data" or "official feed could differ," treat that caveat as evidence for `TRAP_VETO: yes`.
-3. **Separate generation from vetting:** Stage 1 models estimate `P_BLIND` strictly without seeing `p_market`, `bid`, or `ask`. Stage 2 inspects `p_market` solely to emit a binary `TRAP_VETO: yes|no` audit, eliminating both anchor paralysis and arbitrary blend tweaking.
-4. **Match exact contract semantics:** Verify timezone (EST vs UTC vs Local Standard Time), "greater than" vs "at least" inequalities, closing vs touching barriers, and weekend/holiday publication schedules before confirming non-zero weight.
+## Calibration Rules
+1. Never move off liquid market midpoint on qualitative prose alone; require verified `full`/`CLI_LOCKED` settlement print or quantitative series/barrier model.
+2. If Stage 1 speculates traders have live tracker data or official feeds may differ, emit `TRAP_VETO: yes`.
+3. Stage 1 computes `P_BLIND` without seeing `p_market`/`bid`/`ask`; Stage 2 sees `p_market` only to emit `TRAP_VETO: yes|no`.
+4. Match exact contract rules before non-zero weight: timezone (EST/UTC/LST), `>` vs `>=`, touch vs close barrier, and weekend/holiday schedules.

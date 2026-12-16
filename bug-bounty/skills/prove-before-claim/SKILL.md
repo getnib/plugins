@@ -1,13 +1,11 @@
 ---
 name: prove-before-claim
-description: Before reporting any bug or security finding, write and run a test against the real code that fails because of the bug.
+description: Write and run a test against real code that fails due to the bug before reporting any finding.
 ---
 # Prove before you claim
 
-A finding counts only when a test you ran demonstrates the bad state on the real code.
-
-1. Write a reproducible test against the real repository or deployed fork at a named commit/block—zero mocked targets, zero stubbed security checks, zero re-implemented logic, and zero vacuous `require(true)` / `assertTrue(true)` assertions without real target state diffs.
-2. Run the test and capture the exact command and full output showing real calls into the target contract or binary.
-3. Run a control case with honest input to verify normal behavior passes; a test that fails on honest input proves nothing.
-4. Verify the test drives a real untrusted external entry point under authentic caller context—never spoof `msg.sender` past ERC-2771 forwarders, proxies, or `FallbackManager` caller guards (`msg.sender == safe`), and never pass impossible internal arguments to a private helper.
+1. Write a reproducible test against the real repo or deployed fork at a named commit/block: no mocks, stubbed security checks, re-implemented logic, or vacuous `require(true)`/`assertTrue(true)` assertions without real state diffs.
+2. Run it and capture the exact command and full output proving real target execution.
+3. Run an honest-input control test and verify it passes.
+4. Drive an untrusted external entry point under authentic caller context: never spoof `msg.sender` past ERC-2771 forwarders, proxies, or `FallbackManager` guards (`msg.sender == safe`), and never pass impossible internal args to private helpers.
 5. Never write "likely", "could", or "appears vulnerable" without an executed reproduction.
