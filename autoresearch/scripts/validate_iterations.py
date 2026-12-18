@@ -26,7 +26,7 @@ def validate(lines):
                 errors.append(f"line {i}: skill.{k} missing")
         code = row.get("code")
         if not isinstance(code, list) or not code or not all(isinstance(c, dict) and c.get("repo") and c.get("commit") for c in code):
-            errors.append(f"line {i}: code must be a non-empty list of {repo, commit}")
+            errors.append(f"line {i}: code must be a non-empty list of objects with repo and commit")
         key = (sk.get("name"), sk.get("version"))
         if key in seen:
             errors.append(f"line {i}: duplicate skill/version {key}")
