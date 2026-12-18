@@ -2,7 +2,7 @@
 """Validate an iterations.jsonl file for the autoresearch loop. Exit 0 if valid."""
 import json, sys
 
-REQUIRED = ("ts", "effort", "skill", "version", "commit", "what_changed", "metric_before", "metric_after", "unit", "kept", "evidence")
+REQUIRED = ("ts", "effort", "skill", "code", "orchestration", "eval_harness", "model", "served_model", "advisors", "config", "prompt", "inputs", "metric_before", "metric_after", "unit", "kept", "evidence", "transcript")
 
 def validate(lines):
     errors = []
@@ -20,7 +20,14 @@ def validate(lines):
                 errors.append(f"line {i}: missing {k}")
         if not isinstance(row.get("kept"), bool):
             errors.append(f"line {i}: kept must be true/false")
-        key = (row.get("skill"), row.get("version"))
+        sk = row.get("skill") if isinstance(row.get("skill"), dict) else {}
+        for k in ("name", "version", "commit"):
+            if not sk.get(k):
+                errors.append(f"line {i}: skill.{k} missing")
+        code = row.get("code")
+        if not isinstance(code, list) or not code or not all(isinstance(c, dict) and c.get("repo") and c.get("commit") for c in code):
+            errors.append(f"line {i}: code must be a non-empty list of {repo, commit}")
+        key = (sk.get("name"), sk.get("version"))
         if key in seen:
             errors.append(f"line {i}: duplicate skill/version {key}")
         seen.add(key)
