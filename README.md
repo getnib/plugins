@@ -1,17 +1,16 @@
 # getnib/plugins
 
-Plugins for [nib](https://github.com/getnib/nib). nib itself ships only primitives (one `bash` tool, an editable transcript, a meter, processes and an inbox). Anything domain-specific lives here as a folder of `SKILL.md` skills plus an installer.
+General plugins for [nib](https://github.com/getnib/nib). nib itself ships only primitives (one `bash` tool, an editable transcript, a meter, processes and an inbox). Plugins here are useful to any nib user; effort-specific plugins live in a private repo.
 
 | Plugin | What it does |
 | --- | --- |
-| [`bug-bounty`](bug-bounty/README.md) | Core security validation, history-check, caller-tracing, gating, and output-proof skills |
-| [`forecasting`](forecasting/README.md) | Probabilistic forecasting distribution tools, failure lessons, and calibrated veto recipes |
+| [`autoresearch`](autoresearch/README.md) | The generic improvement loop: define the metric, propose one change, run the eval, keep it only if the metric improves, record the iteration, update the trend |
 
 ## Install
 
 ```sh
 git clone https://github.com/getnib/plugins.git
-./plugins/bug-bounty/install.sh            # into ~/.config/nib/skills/
-./plugins/bug-bounty/install.sh --project . # or into ./.nib/skills/
-ls -1 ~/.config/nib/skills                  # verify installed skills
+./plugins/autoresearch/install.sh            # into ~/.config/nib/skills/
+./plugins/autoresearch/install.sh --project . # or into ./.nib/skills/
+ls -1 ~/.config/nib/skills                    # verify installed skills
 ```
