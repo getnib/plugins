@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate autoresearch iterations tooling
+        run: |
+          python3 - <<'PY'
+          import importlib.util
+          spec = importlib.util.spec_from_file_location("v", "autoresearch/scripts/validate_iterations.py")
+          v = importlib.util.module_from_spec(spec); spec.loader.exec_module(v)
+          assert v.validate([]) == []
+          PY
+          python3 autoresearch/evals/test_validate_iterations.py
+      - run: sh -n autoresearch/install.sh
+      - name: Smoke test install.sh
+        run: |
+          tmp_home="$(mktemp -d)"
+          tmp_proj="$(mktemp -d)"
+          HOME="$tmp_home" ./autoresearch/install.sh --user
+          test -f "$tmp_home/.config/nib/skills/autoresearch/SKILL.md"
+          ./autoresearch/install.sh --project "$tmp_proj"
+          test -f "$tmp_proj/.nib/skills/autoresearch/SKILL.md"
+          rm -rf "$tmp_home" "$tmp_proj"
